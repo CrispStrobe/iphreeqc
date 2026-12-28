@@ -913,7 +913,10 @@ int KeroBasicAdapter::basic_run(char* commands, void* lnbase, void*, void*)
 		OutputBytes = 0;
 		ArrayElements = 0;
 		g_heap_bytes = 0;
-		Deadline = std::chrono::steady_clock::now() + std::chrono::seconds(2);
+		// The statement budget ends a runaway program at the same place on every
+		// machine. The clock is the last resort: a program that takes 0.25 s
+		// alone ran past two seconds of it on a busy machine.
+		Deadline = std::chrono::steady_clock::now() + std::chrono::seconds(30);
 	}
 	program->data_cursor = 0;
 	Program* previous = ActiveProgram;
